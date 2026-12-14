@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日爆款选题 · TechTalker（静态快照）</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root {
+  --bg: #f3efe7;
+  --paper: #fffdfb;
+  --ink: #1d1a16;
+  --muted: #8a8176;
+  --line: #e5ddd2;
+  --orange: #ff5a1f;
+  --orange-deep: #e24b14;
+  --orange-soft: #fff3ec;
+  --green: #12824a;
+  --green-soft: #e7f6ee;
+  --red: #b42318;
+  --shadow: 0 8px 24px rgba(70, 48, 20, 0.04);
+  --rail: #f7f4ee;
+  font-family: "WenQuanYi Micro Hei", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+button, input { font: inherit; color: inherit; }
+a { color: inherit; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+
+.app { display: flex; min-height: 100vh; }
+.rail {
+  width: 76px; flex: none; background: var(--rail);
+  border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: center;
+  padding: 16px 0; gap: 18px; position: sticky; top: 0; height: 100vh;
+}
+.avatar {
+  width: 36px; height: 36px; border-radius: 50%; background: #1d1a16; color: #fff;
+  display: grid; place-items: center; font-weight: 700;
+}
+.rail nav { display: flex; flex-direction: column; gap: 8px; width: 100%; align-items: center; }
+.rail-btn {
+  width: 58px; border: 0; background: transparent; border-radius: 12px; padding: 8px 0 6px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--muted); cursor: pointer;
+}
+.rail-btn svg { width: 20px; height: 20px; fill: currentColor; }
+.rail-btn span { font-size: 11px; }
+.rail-btn.on { background: #fff; color: var(--ink); box-shadow: var(--shadow); }
+
+main { flex: 1; min-width: 0; padding: 22px 28px 40px; }
+.top { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; }
+.brand { margin: 0 0 6px; color: var(--muted); font-size: 13px; }
+.title-row { display: flex; align-items: baseline; gap: 12px; }
+h1 { margin: 0; font-size: 28px; letter-spacing: -0.03em; }
+h2 { margin: 0; font-size: 14px; font-weight: 650; }
+.edition {
+  background: #efe7da; color: #5c5348; border-radius: 999px; padding: 3px 10px; font-size: 12px;
+}
+.mode-pill { background: #fff4d6; color: #8a5a00; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; }
+.status { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; max-width: 640px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; background: var(--paper);
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 12px; color: #4d463f;
+}
+.chip i { width: 7px; height: 7px; border-radius: 50%; background: #c8c0b6; display: block; }
+.chip.on i { background: var(--green); }
+.chip.demo { border-style: dashed; background: #fffaf0; }
+.legend { color: var(--muted); font-size: 13px; margin: 14px 0; }
+
+.controls {
+  display: grid; grid-template-columns: 1.15fr 1fr 0.95fr auto; gap: 18px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+.chips-edit { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; min-height: 32px; }
+.tag {
+  display: inline-flex; align-items: center; gap: 4px; background: #f6f1ea; border-radius: 999px;
+  padding: 4px 8px 4px 10px; font-size: 13px;
+}
+.tag button { border: 0; background: transparent; cursor: pointer; color: var(--muted); padding: 0 2px; }
+.add-row { display: flex; gap: 6px; margin-top: 8px; }
+.mini-input, dialog input[type="text"], dialog input[type="password"] {
+  width: 100%; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 8px 10px;
+}
+.add-row .mini-input { width: 140px; padding: 6px 8px; }
+.add-row button, .outputs button {
+  border: 1px solid var(--line); background: #fff; border-radius: 10px; width: 32px; cursor: pointer;
+}
+.hint { color: var(--muted); font-size: 12px; margin: 8px 0 0; line-height: 1.45; }
+.hint.plan { grid-column: 1 / -1; margin: 0; }
+.outputs { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.stepper { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; }
+.stepper b { min-width: 1.2em; text-align: center; }
+.run-col { display: flex; flex-direction: column; gap: 8px; align-items: stretch; justify-content: center; min-width: 148px; }
+.run {
+  border: 0; background: var(--orange); color: white; border-radius: 12px; padding: 12px 16px;
+  font-weight: 700; cursor: pointer;
+}
+.run:hover { background: var(--orange-deep); }
+.run:disabled { opacity: 0.6; cursor: wait; }
+.run.small { padding: 8px 12px; }
+.ghost {
+  border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 8px 12px; cursor: pointer;
+}
+.ghost.danger { color: var(--red); }
+
+.subhead { margin: 16px 0 8px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.cards.extra { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.cards.extra .source-card { grid-column: span 3; }
+.source-card {
+  background: var(--paper); border: 1px solid #ddd4c8; border-radius: 16px; padding: 12px 12px 14px;
+  min-height: 132px; display: flex; flex-direction: column; gap: 6px;
+}
+.source-card.dashed { border-style: dashed; background: #fbf8f3; }
+.source-card header { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.source-card h3 { margin: 0; font-size: 15px; }
+.badge { font-size: 11px; border-radius: 999px; padding: 2px 7px; background: var(--green-soft); color: var(--green); }
+.badge.off, .badge.demo, .badge.error { background: #f3efe8; color: var(--muted); }
+.badge.error { color: var(--red); background: #fdeceb; }
+.count { font-size: 20px; font-weight: 720; letter-spacing: -0.03em; }
+.source-card p { margin: 0; color: #5e564d; font-size: 12px; line-height: 1.45; }
+.source-card .headline {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.source-card .bill { color: var(--muted); font-size: 11px; }
+
+.board { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.8fr); gap: 16px; margin-top: 18px; align-items: start; }
+.list-wrap, .detail {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 14px;
+}
+.list-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tabs button { border: 0; background: transparent; border-radius: 999px; padding: 6px 10px; cursor: pointer; color: var(--muted); }
+.tabs button.on { background: #1d1a16; color: white; }
+.cols, .topic {
+  display: grid; grid-template-columns: minmax(0, 1fr) 52px 52px 64px 64px; gap: 8px; align-items: center;
+}
+.cols { color: var(--muted); font-size: 12px; padding: 10px 12px 4px; text-align: right; }
+.cols span:first-child { text-align: left; }
+.topic {
+  width: 100%; text-align: left; border: 1px solid transparent; background: transparent;
+  border-radius: 14px; padding: 10px 12px; cursor: pointer; margin-top: 6px;
+}
+.topic:hover { background: #faf7f3; }
+.topic.on { border-color: var(--orange); background: var(--orange-soft); }
+.topic b { display: block; font-size: 15px; line-height: 1.35; }
+.meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.pill { font-size: 11px; color: #6d645b; background: #f3eee6; border-radius: 999px; padding: 2px 7px; }
+.topic.on .pill { background: #ffe4d6; }
+.num { text-align: right; font-variant-numeric: tabular-nums; color: #4d463f; }
+.score { text-align: right; color: var(--orange); font-weight: 760; font-size: 18px; }
+.empty, .empty-detail { color: var(--muted); padding: 24px 8px; }
+.log { margin-top: 12px; color: #5e564d; font-size: 13px; }
+.log ul { padding-left: 18px; }
+.log li { margin: 4px 0; }
+
+.detail h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.35; }
+.kicker { color: var(--muted); font-size: 12px; margin: 0 0 8px; }
+.why, .angles { background: #fff8f4; border-radius: 14px; padding: 12px; }
+.why h4, .angles h4, .block h4 { margin: 0 0 8px; font-size: 13px; }
+.why p, .angles li { margin: 0; line-height: 1.55; font-size: 14px; }
+.block { margin-top: 14px; }
+.post { display: block; text-decoration: none; padding: 8px 0; border-top: 1px solid var(--line); }
+.post strong { display: block; font-size: 14px; line-height: 1.4; }
+.post span { color: var(--muted); font-size: 12px; }
+.angles ol { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+.detail-actions { display: flex; gap: 8px; margin-top: 12px; }
+
+dialog {
+  border: 0; border-radius: 18px; padding: 0; width: min(520px, calc(100vw - 32px));
+  box-shadow: 0 24px 80px rgba(40, 24, 10, 0.2);
+}
+dialog::backdrop { background: rgba(40, 28, 16, 0.35); }
+dialog form { padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+dialog header { display: flex; justify-content: space-between; align-items: center; }
+dialog h2, dialog h3 { margin: 0; }
+dialog p { margin: 0; line-height: 1.5; font-size: 14px; }
+.icon-x { border: 0; background: transparent; font-size: 22px; cursor: pointer; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; }
+.dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.foot { margin-top: 22px; color: var(--muted); font-size: 12px; }
+
+@media (max-width: 1100px) {
+  .controls, .board, .cards { grid-template-columns: 1fr; }
+  .cards.extra .source-card { grid-column: auto; }
+  .rail { display: none; }
+  .top { flex-direction: column; }
+  .status { justify-content: flex-start; }
+}
+
+/* 静态快照版补充 */
+.snapshot { background: #fff4d6; color: #6b4700; border: 1px solid #f0dca8; border-radius: 14px; padding: 10px 14px; font-size: 13px; line-height: 1.5; margin: 0 0 14px; }
+.tag.ro { padding-right: 10px; }
+.run-col .off-note { color: var(--muted); font-size: 12px; line-height: 1.45; margin: 0; }
+.ghost.export { border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 8px 12px; cursor: pointer; text-align: center; }
+@media (max-width: 1100px) {
+  .cards.extra { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  main { padding: 16px 12px 32px; }
+  h1 { font-size: 24px; }
+  .cols, .topic { grid-template-columns: minmax(0, 1fr) 34px 34px 38px 42px; gap: 4px; }
+  .topic { padding: 10px 8px; }
+  .run-col { align-items: stretch; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail" aria-label="工作台">
+    <div class="avatar" title="TechTalker">T</div>
+    <nav>
+      <button class="rail-btn on" type="button" data-jump="board" title="选题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v3H5zm0 5.5h14v3H5zM5 16h9v3H5z"/></svg>
+        <span>选题</span>
+      </button>
+      <button class="rail-btn" type="button" data-jump="sources" title="来源">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>
+        <span>来源</span>
+      </button>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="top">
+      <div>
+        <p class="brand">TechTalker · @Jobsbin2 · 主发 X 长文，同步小红书和抖音</p>
+        <div class="title-row">
+          <h1>今日爆款选题</h1>
+          <span class="edition" id="edition">尚未出题</span>
+          <span class="mode-pill" id="modePill" hidden>示例</span>
+        </div>
+      </div>
+      <div class="status" id="statusChips" aria-label="来源状态"></div>
+    </header>
+
+    <p class="snapshot">这是静态快照页，数据来自 2026-12-13 18:40（北京时间）那次实况拉取，打开就能看，不需要本机服务。它不会自动更新；出选题、保存 Key、改定位这些需要服务器的操作，在这个页面上不可用。</p>
+    <p class="legend" id="legend">实线是这次真实拉到的数据。虚线是没接上的平台，没有填数字。</p>
+
+    <section class="controls" aria-label="定位和出题">
+      <div>
+        <h2>我的定位</h2>
+        <div class="chips-edit" id="positionChips"></div>
+      </div>
+      <div>
+        <h2>对标账号</h2>
+        <div class="chips-edit" id="accountChips"></div>
+        <p class="hint">快照里的定位、对标账号和篇数只供查看，静态页上不能修改。</p>
+      </div>
+      <div>
+        <h2>这次要出</h2>
+        <div class="outputs" id="outputs"></div>
+      </div>
+      <div class="run-col">
+        <button class="ghost export" id="exportBtn" type="button">导出 Markdown</button>
+        <p class="off-note">「出选题」「看示例」「接入 Key」需要本机服务，静态页上没有这些按钮。要重新拉数据，请在电脑上运行 python3 server.py。</p>
+      </div>
+      <p class="hint plan" id="planLine">正在算这次会调用什么。</p>
+    </section>
+
+    <section id="sources">
+      <div class="cards" id="cards"></div>
+      <h2 class="subhead">公开补充 · 不需要 Key</h2>
+      <div class="cards extra" id="extraCards"></div>
+    </section>
+
+    <section class="board" id="board">
+      <div class="list-wrap">
+        <div class="list-head">
+          <h2>话题热度榜</h2>
+          <div class="tabs" id="tabs" role="tablist">
+            <button type="button" class="on" data-tab="all">全部</button>
+            <button type="button" data-tab="rising">还在涨</button>
+            <button type="button" data-tab="video">适合视频</button>
+            <button type="button" data-tab="easy">简单可借鉴</button>
+            <button type="button" data-tab="fresh">没做过的</button>
+          </div>
+        </div>
+        <div class="cols" aria-hidden="true"><span></span><span>视频</span><span>新闻</span><span>讨论</span><span>热度</span></div>
+        <div id="topicList" class="topic-list"></div>
+        <details class="log">
+          <summary>这次拉取了什么</summary>
+          <ul id="fetchLog"></ul>
+        </details>
+      </div>
+      <aside class="detail" id="detail" aria-live="polite">
+        <p class="empty-detail">选出左边一条，看它为什么值得做。</p>
+      </aside>
+    </section>
+
+    <footer class="foot">
+      流程参考 <a href="https://github.com/lonely-dance-lab/viral-topic-distill">lonely-dance-lab/viral-topic-distill</a>（MIT）。
+      本工作台独立实现。YouTube、TikTok、Reddit 的 Monid 接口免费但要 Key；X、小红书、抖音按次付费。
+    </footer>
+  </main>
+</div>
+<script id="boardData" type="application/json">{"mode": "live", "generatedAt": "2026-12-13T10:40:20.492749+00:00", "edition": "12-13 周日 · 18:40 版", "brand": "TechTalker", "owner": "Jobsbin", "xHandle": "@Jobsbin2", "legend": "实线是这次真实拉到的公开数据。虚线是没接上的平台，没有填数字。热度不是 X、抖音或小红书的官方榜。播放量、点赞、收藏只在来源真的返回时才出现。", "profile": {"positioning": ["AI 实战案例", "AI 工具用法", "AI 新闻点评", "AI 趋势判断", "AI 经验分享"], "accounts": ["@dotey", "@op7418", "@karpathy"], "keywords": ["AI agent", "Claude", "GPT", "AI tools", "local LLM"], "outputs": {"xLong": 1, "xhs": 1, "douyin": 1}, "includePaid": false}, "hasKey": false, "chips": [{"id": "x", "name": "X", "label": "未接", "tone": "off"}, {"id": "youtube", "name": "YouTube", "label": "公开", "tone": "on"}, {"id": "tiktok", "name": "TikTok", "label": "需 Key", "tone": "off"}, {"id": "reddit", "name": "Reddit", "label": "失败", "tone": "off"}, {"id": "xhs", "name": "小红书", "label": "未接", "tone": "off"}, {"id": "douyin", "name": "抖音", "label": "未接", "tone": "off"}, {"id": "news", "name": "Google 新闻", "label": "公开", "tone": "on"}, {"id": "hn", "name": "Hacker News", "label": "公开", "tone": "on"}], "cards": [{"id": "x", "name": "X", "billing": "按次", "state": "off", "badge": "未接", "countLabel": "—", "headline": "", "note": "按次付费。默认关闭，打开后才会拉对标账号", "dashed": true}, {"id": "youtube", "name": "YouTube", "billing": "公开订阅", "state": "live", "badge": "实况", "countLabel": "39 条", "headline": "Matthew Berman：I Made These Games With OpenAI's New Model", "note": "公开订阅 39 条，无播放量", "dashed": false}, {"id": "tiktok", "name": "TikTok", "billing": "Monid 免费", "state": "off", "badge": "未接", "countLabel": "—", "headline": "", "note": "TikTok 搜索走 Monid 免费接口，需要本机 Key", "dashed": true}, {"id": "reddit", "name": "Reddit", "billing": "公开 JSON", "state": "error", "badge": "失败", "countLabel": "—", "headline": "", "note": "r/LocalLLaMA：Reddit 拒绝了这台机器的公开请求", "dashed": true}, {"id": "xhs", "name": "小红书", "billing": "约 $0.01/次", "state": "off", "badge": "未接", "countLabel": "—", "headline": "", "note": "按次付费。未调用，没有收藏比", "dashed": true}, {"id": "douyin", "name": "抖音", "billing": "约 $0.01/次", "state": "off", "badge": "未接", "countLabel": "—", "headline": "", "note": "按次付费。未调用，没有点赞和播放", "dashed": true}], "supplemental": [{"id": "news", "name": "Google 新闻", "billing": "公开，不需要 Key", "state": "live", "badge": "实况", "countLabel": "36 条", "headline": "Startup Fortune：How to write tool descriptions for AI agents that pick the right tool", "note": "Google 新闻 RSS，无互动量", "dashed": false}, {"id": "hn", "name": "Hacker News", "billing": "公开，不需要 Key", "state": "live", "badge": "实况", "countLabel": "58 条", "headline": "gargan：AI agent cracks HDMI video encryption with private keys pulled from monitor", "note": "Algolia 公开检索 · 最高 1727 分", "dashed": false}], "topics": [{"id": "8223bec3ea90", "key": "gpt-6.3", "title": "GPT-6.3 Astra：新消息出来了，适合先写点评再补实测", "label": "GPT-6.3 Astra", "score": 280, "fit": "AI 新闻点评", "rising": true, "video": true, "easy": false, "done": false, "tags": ["多源命中", "还在涨", "适合视频"], "stats": {"videos": 2, "news": 6, "stories": 6, "discussions": 11, "hnPoints": 1727, "platforms": ["Hacker News", "Google 新闻", "YouTube"]}, "why": "视频侧有 2 条相关内容，频道包括 Matt Wolfe、Matthew Berman。订阅源没有播放量，所以这里不写播放。Google 新闻有 6 条标题对得上，来源里有 OpenAI、Yahoo Finance、WSJ。同一件事经常被多家转载，所以条数不是独立新闻数。Hacker News 11 条讨论，最高 1727 分。X、小红书、抖音、TikTok、Reddit 这次没有进入这条选题的证据。和当前定位最贴近的是「AI 新闻点评」。热度是本机按来源种类、条数、时间和已有讨论分算的，不是平台官方榜。「GPT-6.3 Astra」已经有发布或上线的说法，适合 TechTalker 先发一条长文点评，再补实测。", "posts": [{"platform": "Hacker News", "author": "sfkgtbor", "title": "GPT-6.3 Astra", "url": "https://openai.com/index/introducing-gpt-6-3-astra/", "when": "2026-12-11", "metric": "1727 分 · 977 评论"}, {"platform": "YouTube", "author": "Matt Wolfe", "title": "This is blowing my mind (GPT-6.3 Astra)", "url": "https://www.youtube.com/shorts/-HajZWdnZ-s", "when": "2026-12-12", "metric": "公开订阅，无播放量"}, {"platform": "Google 新闻", "author": "OpenAI", "title": "GPT-6.3 Astra System Card", "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBvVDE3ZC1SV0Y2UVRmQ0lXWWVnRnBjeDZ4alN5UUhTWFJ0R0dzVVpyQk5Mem14MkJuWHB0Ml9EZjRQRWZrV0FOSE1KRnBibTI3X293by1pcGI4bnNaY0E?oc=5", "when": "2026-12-11", "metric": "OpenAI"}, {"platform": "Google 新闻", "author": "Yahoo Finance", "title": "OpenAI launches GPT-6.3 Astra following criticisms of prior AI model", "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOZmQtSUtyQURNVk5zcnVKMHJHZzlOaWFjbTRmMTJMcUd5TFdLX2RGRWUtejQtRm1KelRGYzlIZVZtSGE0X0owRUI3djFaZXhaX0VtVm5mVFB0QUthR1B4Nkg2Y3Y4S0FodWRiWlQ1RWlpaTN4NHRlSnlnLTRUbmtYQUFLMjFHbE9PYS1rdDQzZm5PVlh2enBwQWFQN2dHT3NmRmVZZU12MnNvMm9Jczc2R05nSFNaUUlNdGlIRV9PdWphb3FuSUE?oc=5", "when": "2026-12-11", "metric": "Yahoo Finance"}], "angles": [{"kind": "点评", "positioning": "AI 新闻点评", "text": "先用一句话讲清 GPT-6.3 Astra 这次发生了什么，再写它改变了已经在用 AI 做内容的人的哪一步。不要复述发布稿。"}, {"kind": "实测", "positioning": "AI 实战案例", "text": "用你自己的账号跑一次 GPT-6.3 Astra。选一个 TechTalker 平时真的会做的任务，写清推进到哪一步、哪里必须人工接手。"}, {"kind": "趋势", "positioning": "AI 趋势判断", "text": "把 GPT-6.3 Astra 放回最近几周的同类消息里，判断这是一次性热点，还是之后做内容都要算进去的能力。"}], "rank": 1}, {"id": "f1dda22f6c87", "key": "claude", "title": "Claude：不止一个公开源在谈", "label": "Claude", "score": 245, "fit": "AI 经验分享", "rising": true, "video": true, "easy": false, "done": false, "tags": ["多源命中", "还在涨", "适合视频"], "stats": {"videos": 3, "news": 6, "stories": 6, "discussions": 23, "hnPoints": 1115, "platforms": ["Hacker News", "Google 新闻", "YouTube"]}, "why": "视频侧有 3 条相关内容，频道包括 Matthew Berman、Two Minute Papers、Fireship。订阅源没有播放量，所以这里不写播放。Google 新闻有 6 条标题对得上，来源里有 Scientific American、CBS News、Business Insider。同一件事经常被多家转载，所以条数不是独立新闻数。Hacker News 23 条讨论，最高 1115 分。X、小红书、抖音、TikTok、Reddit 这次没有进入这条选题的证据。和当前定位最贴近的是「AI 经验分享」。热度是本机按来源种类、条数、时间和已有讨论分算的，不是平台官方榜。", "posts": [{"platform": "Hacker News", "author": "encyclopedism", "title": "On Donald Knuth's lecture \"Claude and The Art of Computer Programming\"", "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end", "when": "2026-12-08", "metric": "1115 分 · 683 评论"}, {"platform": "Google 新闻", "author": "Scientific American", "title": "Math war erupts as OpenAI undercuts Anthropic proof claims", "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQN1pMNGpQVnE5OC1qczNCeG9CWjl5cVg5emVzb2p3cFFRT0xrODNTNnZEZEd5QlBkNXhmTUo3UFhzT2lzOFZrNHA2dkxLaTM0UjB2YXN1RDBtNlh6dU41TEhSLTY1ZjlNNkdna0toYzMtMGhlYnREWUhodnJoN0ZFVXBoS082TTR4dkpVa3d3SmNHeTN3bWpUSWQ5RjQweE1OOEk5OA?oc=5", "when": "2026-12-13", "metric": "Scientific American"}, {"platform": "YouTube", "author": "Matthew Berman", "title": "Anthropic NUKED their Agent Instructions (You need to too)", "url": "https://www.youtube.com/watch?v=wxKtyHbCT1w", "when": "2026-12-10", "metric": "公开订阅，无播放量"}, {"platform": "YouTube", "author": "Fireship", "title": "Anthropic's mathematician is hiding his work from OpenAI...", "url": "https://www.youtube.com/watch?v=UiZvk0CbId4", "when": "2026-12-09", "metric": "公开订阅，无播放量"}], "angles": [{"kind": "实测", "positioning": "AI 实战案例", "text": "用你自己的账号跑一次 Claude。选一个 TechTalker 平时真的会做的任务，写清推进到哪一步、哪里必须人工接手。"}, {"kind": "点评", "positioning": "AI 新闻点评", "text": "先用一句话讲清 Claude 这次发生了什么，再写它改变了已经在用 AI 做内容的人的哪一步。不要复述发布稿。"}, {"kind": "教程", "positioning": "AI 工具用法", "text": "只写 Claude 的入口、关键设置和两个最容易踩的坑，让读者当天能照着做完。"}], "rank": 2}, {"id": "7d3bbb5cbbc4", "key": "openai", "title": "OpenAI / GPT：新消息出来了，适合先写点评再补实测", "label": "OpenAI / GPT", "score": 156, "fit": "AI 新闻点评", "rising": true, "video": true, "easy": false, "done": false, "tags": ["多源命中", "还在涨", "适合视频"], "stats": {"videos": 4, "news": 7, "stories": 7, "discussions": 7, "hnPoints": 157, "platforms": ["Hacker News", "Google 新闻", "YouTube"]}, "why": "视频侧有 4 条相关内容，频道包括 Matthew Berman、Wes Roth。订阅源没有播放量，所以这里不写播放。Google 新闻有 7 条标题对得上，来源里有 TechCrunch、Reuters、Bloomberg.com。同一件事经常被多家转载，所以条数不是独立新闻数。Hacker News 7 条讨论，最高 157 分。X、小红书、抖音、TikTok、Reddit 这次没有进入这条选题的证据。和当前定位最贴近的是「AI 新闻点评」。热度是本机按来源种类、条数、时间和已有讨论分算的，不是平台官方榜。「OpenAI / GPT」已经有发布或上线的说法，适合 TechTalker 先发一条长文点评，再补实测。", "posts": [{"platform": "Hacker News", "author": "luu", "title": "OpenRouter has GPT-4 and GPT-3.5 endpoints but they go to GPT-4.1 mini/4o", "url": "https://bsky.app/profile/emollick.bsky.social/post/3n3wtotp3ps2d", "when": "2026-12-06", "metric": "157 分 · 76 评论"}, {"platform": "YouTube", "author": "Matthew Berman", "title": "I Made These Games With OpenAI's New Model", "url": "https://www.youtube.com/shorts/FojluAGKOqU", "when": "2026-12-12", "metric": "公开订阅，无播放量"}, {"platform": "Google 新闻", "author": "TechCrunch", "title": "OpenAI reportedly sees major revenue slowdown", "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPajJYOVRoQk5oazhOZUx2NkVTZUxRWVZ2MUV6TnVkdTBLS3dzUUlMNkNPSjE1c3dHb3VvZ3JCLW8xWVZjeGFxYjJvMnlidERSTGFlLVRiRFFVRkc2RGF1MXFOTlFIWFZYMTI1X2VmN0htb1BINkhybEhCWGhBR1ZId1NNNGxiM0k?oc=5", "when": "2026-12-12", "metric": "TechCrunch"}, {"platform": "Google 新闻", "author": "Reuters", "title": "OpenAI will not reveal hardware device in 2026 as planned, Fortune reports", "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOQ25NWDNNR0kxZFAta2hQVXN3NnFHREEwQU1lZWQ5Tnc2SWQ1VUJiUUVFcGc5ajJFOTZidmJscGZzM0lhc2ZhRVBQWHJrNTRzWHhYVEFZLUJjN3pmZWhKQ0lMdktfZGVGMXJwSVVBa0pkZzZodEM5Q2dFdkVvVExXZlAwdTVsSk11a2NyQ3FVTGhKdTZDcS10RHFINmZJSEpxR1JiUjJlSWJtQS1kckhhTmVuOW8zOFlXQTA5RGxHU0xrZDZ6Y3E4?oc=5", "when": "2026-12-12", "metric": "Reuters"}], "angles": [{"kind": "点评", "positioning": "AI 新闻点评", "text": "先用一句话讲清 OpenAI / GPT 这次发生了什么，再写它改变了已经在用 AI 做内容的人的哪一步。不要复述发布稿。"}, {"kind": "实测", "positioning": "AI 实战案例", "text": "用你自己的账号跑一次 OpenAI / GPT。选一个 TechTalker 平时真的会做的任务，写清推进到哪一步、哪里必须人工接手。"}, {"kind": "趋势", "positioning": "AI 趋势判断", "text": "把 OpenAI / GPT 放回最近几周的同类消息里，判断这是一次性热点，还是之后做内容都要算进去的能力。"}], "rank": 3}, {"id": "0608c4054662", "key": "agent", "title": "AI Agent：用法内容在涨，适合写成能照做的教程", "label": "AI Agent", "score": 87, "fit": "AI 工具用法", "rising": true, "video": false, "easy": true, "done": false, "tags": ["多源命中", "还在涨", "简单可借鉴"], "stats": {"videos": 0, "news": 6, "stories": 6, "discussions": 17, "hnPoints": 58, "platforms": ["Hacker News", "Google 新闻"]}, "why": "Google 新闻有 6 条标题对得上，来源里有 Startup Fortune、SC Media、shattered.io。同一件事经常被多家转载，所以条数不是独立新闻数。Hacker News 17 条讨论，最高 58 分。X、小红书、抖音、TikTok、Reddit 这次没有进入这条选题的证据。和当前定位最贴近的是「AI 工具用法」。热度是本机按来源种类、条数、时间和已有讨论分算的，不是平台官方榜。", "posts": [{"platform": "Hacker News", "author": "nick_wolf", "title": "Show HN: Minimail – A Gmail client for multiple accounts and AI agents", "url": "https://github.com/riseandignite/minimail", "when": "2026-12-08", "metric": "58 分 · 36 评论"}, {"platform": "Google 新闻", "author": "Startup Fortune", "title": "How to write tool descriptions for AI agents that pick the right tool", "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPOElSdHR4RmJXZkZjb2RwUlZ1bXBmblpNaUF5dWF2cUhqVnJqeVpualVlR1o1X1ZuRE1ORl9SQ3d3SEFZUjN6LXlMd3VYbGRGNzd5UTdlWjVINDJ1MUc2c3hEdFZ4ZkVRRUd0VjR4UXUzZ2dvNHlrZ0htMUQ0b1kzTVBxUUEwRERiRXJRakNuVEdkdE95Y292TlVpc3RHUQ?oc=5", "when": "2026-12-13", "metric": "Startup Fortune"}, {"platform": "Hacker News", "author": "bernandocribben", "title": "Show HN: I left AI agents running for 15 days to build a video codec", "url": "https://cribbinsb.github.io/nanocodec/", "when": "2026-12-12", "metric": "20 分 · 2 评论"}, {"platform": "Hacker News", "author": "xnx", "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors", "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/", "when": "2026-12-12", "metric": "17 分 · 0 评论"}], "angles": [{"kind": "教程", "positioning": "AI 工具用法", "text": "只写 AI Agent 的入口、关键设置和两个最容易踩的坑，让读者当天能照着做完。"}, {"kind": "实测", "positioning": "AI 实战案例", "text": "用你自己的账号跑一次 AI Agent。选一个 TechTalker 平时真的会做的任务，写清推进到哪一步、哪里必须人工接手。"}, {"kind": "经验", "positioning": "AI 经验分享", "text": "写你自己的工作流会因为 AI Agent 改哪一步，包括你决定先不改的地方。"}], "rank": 4}], "fetchLog": [{"source": "YouTube", "ok": true, "count": 8, "note": "Matt Wolfe 最近 8 条（公开订阅，无播放量）"}, {"source": "YouTube", "ok": true, "count": 15, "note": "Matthew Berman 最近 15 条（公开订阅，无播放量）"}, {"source": "YouTube", "ok": true, "count": 1, "note": "AI Explained 最近 1 条（公开订阅，无播放量）"}, {"source": "YouTube", "ok": true, "count": 5, "note": "Theoretically Media 最近 5 条（公开订阅，无播放量）"}, {"source": "YouTube", "ok": true, "count": 4, "note": "Wes Roth 最近 4 条（公开订阅，无播放量）"}, {"source": "YouTube", "ok": true, "count": 0, "note": "The AI Advantage 最近 0 条（公开订阅，无播放量）"}, {"source": "YouTube", "ok": true, "count": 4, "note": "Two Minute Papers 最近 4 条（公开订阅，无播放量）"}, {"source": "YouTube", "ok": true, "count": 2, "note": "Fireship 最近 2 条（公开订阅，无播放量）"}, {"source": "Google 新闻", "ok": true, "count": 96, "note": "en 检索 96 条"}, {"source": "Google 新闻", "ok": true, "count": 98, "note": "zh 检索 98 条"}, {"source": "Hacker News", "ok": true, "count": 20, "note": "「AI agent」20 条"}, {"source": "Hacker News", "ok": true, "count": 20, "note": "「Claude」20 条"}, {"source": "Hacker News", "ok": true, "count": 19, "note": "「GPT」19 条"}, {"source": "Reddit", "ok": false, "count": 0, "note": "r/LocalLLaMA：Reddit 拒绝了这台机器的公开请求"}, {"source": "Reddit", "ok": false, "count": 0, "note": "r/singularity 未再请求"}, {"source": "Reddit", "ok": false, "count": 0, "note": "r/ClaudeAI 未再请求"}, {"source": "Reddit", "ok": false, "count": 0, "note": "r/ChatGPT 未再请求"}, {"source": "Monid", "ok": false, "count": 0, "note": "本机没有 Key，跳过 YouTube/TikTok/Reddit 的 Monid 接口和付费源"}, {"source": "Google 新闻", "ok": true, "count": 36, "note": "标题去重后保留最近 36 条，原始 192 条。条数不是独立新闻数"}], "calls": {"freeCalls": 0, "paidCalls": 0, "spentUsd": 0, "includePaid": false, "estimate": {"hasKey": false, "includePaid": false, "freeCalls": 0, "paidCalls": 0, "paidUsd": 0, "public": ["YouTube 官方订阅", "Google 新闻 RSS", "Hacker News"], "redditPublic": true, "lines": [{"label": "YouTube 搜「AI agent」", "usd": 0, "free": true}, {"label": "TikTok 搜「AI agent」", "usd": 0, "free": true}, {"label": "YouTube 搜「Claude」", "usd": 0, "free": true}, {"label": "TikTok 搜「Claude」", "usd": 0, "free": true}, {"label": "YouTube 搜「GPT」", "usd": 0, "free": true}, {"label": "TikTok 搜「GPT」", "usd": 0, "free": true}, {"label": "Reddit r/LocalLLaMA", "usd": 0, "free": true}, {"label": "Reddit r/singularity", "usd": 0, "free": true}, {"label": "Reddit r/ClaudeAI", "usd": 0, "free": true}]}}, "summary": {"topics": 4, "rising": 4, "items": 133}}</script>
+<script>
+const $ = (sel) => document.querySelector(sel);
+const BOARD = JSON.parse(document.getElementById("boardData").textContent);
+const state = { board: BOARD, tab: "all", selected: null };
+const OUTPUTS = [["xLong", "X 长文"], ["xhs", "小红书"], ["douyin", "抖音"]];
+
+function esc(text) {
+  return String(text ?? "").replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[ch]));
+}
+function safeUrl(url) {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") return parsed.href;
+  } catch (_) { /* 没有链接就不当成可点的地址 */ }
+  return "";
+}
+function chip(name, label, tone) {
+  return `<span class="chip ${tone}"><i></i>${esc(name)} ${esc(label)}</span>`;
+}
+function renderProfile() {
+  const p = BOARD.profile || {};
+  $("#positionChips").innerHTML = (p.positioning || []).map((n) => `<span class="tag ro">${esc(n)}</span>`).join("");
+  $("#accountChips").innerHTML = (p.accounts || []).map((n) => `<span class="tag ro">${esc(n)}</span>`).join("");
+  const o = p.outputs || {};
+  $("#outputs").innerHTML = OUTPUTS.map(([key, label]) => (
+    `<div class="stepper"><span>${label}</span><b>${esc(o[key] ?? 0)} 篇</b></div>`
+  )).join("");
+  $("#planLine").textContent = `这次快照：${BOARD.hasKey ? "本机有 Key" : "本机没有 Key，没有调用 Monid"}。${p.includePaid ? "付费源已开" : "付费源关闭，没有扣费"}。数据时间 ${dataTime()}（北京时间）。`;
+}
+function dataTime() {
+  const d = new Date(BOARD.generatedAt);
+  if (Number.isNaN(d.getTime())) return BOARD.edition || "";
+  const s = new Date(d.getTime() + 8 * 3600 * 1000).toISOString();
+  return `${s.slice(0, 10)} ${s.slice(11, 16)}`;
+}
+function cardHtml(card) {
+  const dashed = card.dashed || card.state === "demo" ? " dashed" : "";
+  const badgeClass = card.state === "live" || card.state === "empty" ? "" : card.state === "error" ? "error" : "off";
+  return `<article class="source-card${dashed}">
+    <header><h3>${esc(card.name)}</h3><span class="badge ${badgeClass}">${esc(card.badge)}</span></header>
+    <div class="count">${esc(card.countLabel)}</div>
+    <div class="bill">${esc(card.billing)}</div>
+    ${card.headline ? `<p class="headline">${esc(card.headline)}</p>` : ""}
+    <p>${esc(card.note || "")}</p>
+  </article>`;
+}
+function visibleTopics() {
+  return (state.board.topics || []).filter((t) => {
+    if (state.tab === "rising") return t.rising;
+    if (state.tab === "video") return t.video;
+    if (state.tab === "easy") return t.easy;
+    if (state.tab === "fresh") return !t.done;
+    return true;
+  });
+}
+function renderBoard() {
+  const board = state.board;
+  $("#edition").textContent = `${board.edition || ""} · 快照`;
+  $("#legend").textContent = board.legend || "";
+  $("#statusChips").innerHTML = (board.chips || []).map((c) => chip(c.name, c.label, c.tone || "")).join("");
+  $("#cards").innerHTML = (board.cards || []).map(cardHtml).join("");
+  $("#extraCards").innerHTML = (board.supplemental || []).map(cardHtml).join("");
+  const topics = visibleTopics();
+  if (!topics.length) {
+    $("#topicList").innerHTML = `<p class="empty">这个筛选下没有题。换一个标签。</p>`;
+  } else {
+    $("#topicList").innerHTML = topics.map((topic) => {
+      const stats = topic.stats || {};
+      const hn = stats.hnPoints == null ? "" : `<span class="pill">HN ${stats.hnPoints}</span>`;
+      return `<button class="topic ${topic.id === state.selected ? "on" : ""}" type="button" data-id="${esc(topic.id)}">
+        <span><b>${topic.rank}. ${esc(topic.title)}</b><span class="meta">${(topic.tags || []).map((tag) => `<span class="pill">${esc(tag)}</span>`).join("")}<span class="pill">${esc(topic.fit || "")}</span>${hn}${topic.done ? '<span class="pill">做过</span>' : ""}</span></span>
+        <span class="num">${stats.videos ?? "—"}</span>
+        <span class="num">${stats.news ?? "—"}</span>
+        <span class="num">${stats.discussions ?? "—"}</span>
+        <span class="score">${topic.score}</span>
+      </button>`;
+    }).join("");
+  }
+  const log = board.fetchLog || [];
+  $("#fetchLog").innerHTML = log.map((line) => {
+    const note = line.note || "";
+    const mark = line.ok ? "成功" : (/跳过|未再请求/.test(note) ? "跳过" : "没拿到");
+    return `<li>${esc(line.source)} · ${mark} · ${esc(note)}</li>`;
+  }).join("") || "<li>还没有记录</li>";
+  renderDetail();
+}
+function renderDetail() {
+  const topics = state.board.topics || [];
+  const topic = topics.find((t) => t.id === state.selected) || visibleTopics()[0] || topics[0];
+  if (!topic) {
+    $("#detail").innerHTML = `<p class="empty-detail">这次没有收出选题。</p>`;
+    return;
+  }
+  state.selected = topic.id;
+  document.querySelectorAll(".topic").forEach((n) => n.classList.toggle("on", n.dataset.id === topic.id));
+  const posts = (topic.posts || []).map((post) => {
+    const href = safeUrl(post.url);
+    const meta = [post.platform, post.author, post.when, post.metric].filter(Boolean).join(" · ");
+    const title = esc(post.title || "无标题");
+    if (!href) return `<div class="post"><strong>${title}</strong><span>${esc(meta)}</span></div>`;
+    return `<a class="post" href="${esc(href)}" target="_blank" rel="noopener noreferrer"><strong>${title}</strong><span>${esc(meta)}</span></a>`;
+  }).join("");
+  const angles = (topic.angles || []).map((a) => (
+    `<li><b>${esc(a.kind)}</b>（${esc(a.positioning)}）：${esc(a.text)}</li>`
+  )).join("");
+  $("#detail").innerHTML = `
+    <p class="kicker">#${topic.rank} 详情 · 热度 ${topic.score} · ${esc(topic.fit || "")}</p>
+    <h3>${esc(topic.title)}</h3>
+    <div class="why"><h4>为什么值得做</h4><p>${esc(topic.why || "")}</p></div>
+    <div class="block"><h4>代表帖</h4>${posts || "<p class='hint'>没有可公开的链接。</p>"}</div>
+    <div class="angles block"><h4>可以从这几个角度写</h4><ol>${angles}</ol></div>`;
+}
+
+// 与本机服务 /api/export.md 相同的 Markdown 格式，在浏览器里生成
+function toMarkdown(board) {
+  const when = board.edition || board.generatedAt || "";
+  const lines = ["# TechTalker 选题（实况）", "", `> ${when}`, ">", `> ${board.legend || ""}`, ""];
+  const o = (board.profile || {}).outputs || {};
+  const parts = [["xLong", "X 长文"], ["xhs", "小红书"], ["douyin", "抖音"]]
+    .filter(([k]) => o[k]).map(([k, l]) => `${l} ${o[k]}`);
+  if (parts.length) { lines.push("这次打算写：" + parts.join(" · ")); lines.push(""); }
+  const topics = board.topics || [];
+  if (!topics.length) { lines.push("这次没有收出选题。"); return lines.join("\n").trim() + "\n"; }
+  for (const t of topics) {
+    const s = t.stats || {};
+    lines.push(`## ${t.rank ?? ""}. ${t.title || ""}`, "");
+    lines.push(`热度 ${t.score ?? 0} · 贴合「${t.fit || ""}」` + ((t.tags || []).length ? " · " + t.tags.join(" · ") : ""), "");
+    lines.push(`视频 ${s.videos ?? 0} · 新闻 ${s.news ?? 0} · 讨论 ${s.discussions ?? 0}`);
+    if (s.hnPoints != null) lines.push(`Hacker News 最高 ${s.hnPoints} 分`);
+    lines.push("", "### 为什么值得做", "", t.why || "", "", "### 代表帖", "");
+    for (const p of t.posts || []) {
+      const title = p.title || "链接";
+      const meta = [p.platform, p.author, p.when, p.metric].filter(Boolean).join(" · ");
+      lines.push(p.url ? `- [${title}](${p.url}) · ${meta}` : `- ${title} · ${meta}`);
+    }
+    lines.push("", "### 可以从这几个角度写", "");
+    for (const a of t.angles || []) lines.push(`- **${a.kind}**（${a.positioning}）：${a.text}`);
+    lines.push("");
+  }
+  const notes = board.fetchLog || [];
+  if (notes.length) {
+    lines.push("## 这次拉取", "");
+    for (const n of notes) lines.push(`- ${n.source} · ${n.ok ? "成功" : "失败"} · ${n.note || ""}`);
+    lines.push("");
+  }
+  return lines.join("\n").trim() + "\n";
+}
+function exportMarkdown() {
+  const blob = new Blob([toMarkdown(BOARD)], { type: "text/markdown;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "选题-实况.md";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function selectTab(name) {
+  state.tab = name;
+  $("#tabs").querySelectorAll("button").forEach((n) => n.classList.toggle("on", n.dataset.tab === name));
+  const visible = visibleTopics();
+  if (!visible.some((t) => t.id === state.selected)) state.selected = visible[0] ? visible[0].id : null;
+  renderBoard();
+}
+function bind() {
+  document.body.addEventListener("click", (event) => {
+    const topic = event.target.closest(".topic");
+    if (topic) {
+      state.selected = topic.dataset.id;
+      renderBoard();
+      if (window.matchMedia("(max-width: 1100px)").matches) {
+        $("#detail").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+    const jump = event.target.closest("[data-jump]");
+    if (jump) {
+      document.getElementById(jump.dataset.jump === "sources" ? "sources" : "board").scrollIntoView({ behavior: "smooth" });
+      document.querySelectorAll(".rail-btn").forEach((n) => n.classList.toggle("on", n === jump));
+    }
+  });
+  $("#tabs").addEventListener("click", (event) => {
+    const b = event.target.closest("[data-tab]");
+    if (b) selectTab(b.dataset.tab);
+  });
+  $("#exportBtn").addEventListener("click", exportMarkdown);
+}
+bind();
+renderProfile();
+state.selected = (BOARD.topics || [])[0] ? BOARD.topics[0].id : null;
+renderBoard();
+const tab = new URLSearchParams(location.search).get("tab");
+if (["all", "rising", "video", "easy", "fresh"].includes(tab)) selectTab(tab);
+</script>
+</body>
+</html>
